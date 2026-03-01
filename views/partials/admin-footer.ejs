@@ -1,0 +1,29 @@
+</div>
+<!-- End of Dynamic Page Content -->
+
+<footer class="mt-auto py-6 px-8 text-center text-sm text-gray-500 border-t border-gray-200 bg-white">
+    &copy; <%= new Date().getFullYear() %> Admin Portal. All rights reserved.
+</footer>
+</main>
+
+<script>
+    // Global SweetAlert Toast Configuration for Admin
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    window.showToast = (icon, title) => {
+        Toast.fire({ icon, title });
+    };
+</script>
+</body>
+
+</html>

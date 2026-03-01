@@ -1,0 +1,14 @@
+[
+  {
+    "id": "3d70c81d-ff3b-4705-84f6-d0494801eb29",
+    "username": "admin",
+    "password": "$2b$10$yij2FGIFRsPxiws3qgSLcu.432AzHhyXNES3b4ogILCk25MLTa5yS",
+    "role": "admin"
+  },
+  {
+    "id": "2212d37c-a0a1-485a-aae9-11f7340580c0",
+    "username": "qasim",
+    "password": "$2b$10$eYONncEo5zbfxdqFycDTXOwLaz7g00LgumEL4uHAOR2F5Kh8pnAg6",
+    "role": "user"
+  }
+]

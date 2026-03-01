@@ -1,0 +1,186 @@
+<%- include('partials/header') %>
+
+  <!-- Hero / Filter Section -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 mt-4 animate-fade-in-up">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full md:w-auto">
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Discover Premium</h1>
+        <p class="text-gray-500 mt-1">Explore our latest collection of high-quality products.</p>
+      </div>
+
+      <form action="/" method="GET" class="w-full md:w-auto flex flex-col sm:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-64">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="ph ph-magnifying-glass text-gray-400"></i>
+          </div>
+          <input type="text" name="search" value="<%= locals.searchQuery || '' %>" placeholder="Search products..."
+            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 text-sm transition-colors">
+        </div>
+
+        <!-- Category Filter -->
+        <div class="relative w-full sm:w-48">
+          <select name="category"
+            class="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 text-sm appearance-none bg-white transition-colors">
+            <option value="">All Categories</option>
+            <% categories.forEach(cat=> { %>
+              <option value="<%= cat %>" <%=locals.categoryQuery===cat ? 'selected' : '' %>><%= cat %>
+              </option>
+              <% }) %>
+          </select>
+          <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+            <i class="ph ph-caret-down text-gray-400"></i>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap shadow-sm">
+          Apply Filters
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <% if (products.length===0) { %>
+    <div class="text-center py-20 bg-white rounded-2xl border border-gray-100 border-dashed animate-fade-in-up"
+      style="animation-delay: 0.1s;">
+      <i class="ph ph-package text-6xl text-gray-300 mb-4 block"></i>
+      <h3 class="text-lg font-medium text-gray-900">No products found</h3>
+      <p class="text-gray-500 mt-1">Try adjusting your search or filter criteria.</p>
+      <% if (searchQuery || categoryQuery) { %>
+        <a href="/" class="text-brand-600 hover:text-brand-700 font-medium mt-4 inline-block">Clear all filters</a>
+        <% } %>
+    </div>
+    <% } else { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <% products.forEach((product, index)=> { %>
+          <div
+            class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 animate-fade-in-up"
+            style="animation-delay: <%= index * 0.05 %>s;">
+            <!-- Image Container -->
+            <a href="/product/<%= product.id %>" class="block relative aspect-square overflow-hidden bg-gray-50">
+              <% if (product.primaryImage) { %>
+                <img src="/images/<%= product.primaryImage %>" alt="<%= product.title %>"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <% } else { %>
+                  <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                    <i class="ph ph-image text-4xl"></i>
+                  </div>
+                  <% } %>
+                    <div
+                      class="absolute top-3 left-3 bg-white/90 backdrop-blur text-xs font-semibold px-2.5 py-1 rounded-full text-brand-700 shadow-sm border border-white/20">
+                      <%= product.category %>
+                    </div>
+                    <% if (product.stock===0) { %>
+                      <div
+                        class="absolute top-3 right-3 bg-red-500/90 backdrop-blur text-xs font-bold text-white px-2.5 py-1 rounded-full shadow-sm">
+                        Out of Stock
+                      </div>
+                      <% } %>
+            </a>
+
+            <!-- Content Box -->
+            <div class="p-5">
+              <a href="/product/<%= product.id %>" class="block">
+                <h3
+                  class="text-lg font-semibold text-gray-900 leading-tight group-hover:text-brand-600 transition-colors line-clamp-1 truncate">
+                  <%= product.title %>
+                </h3>
+              </a>
+              <p class="text-2xl font-bold text-gray-900 mt-2">$<%= parseFloat(product.price).toFixed(2) %>
+              </p>
+
+              <div class="mt-4 pt-4 border-t border-gray-100 flex gap-2">
+                <% if (product.stock> 0) { %>
+                  <form action="/add-to-cart" method="POST" class="flex-1">
+                    <input type="hidden" name="productId" value="<%= product.id %>">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit"
+                      class="w-full bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition flex items-center justify-center gap-2 font-medium text-sm active:scale-95">
+                      <i class="ph ph-shopping-bag font-bold"></i> Add to Cart
+                    </button>
+                  </form>
+                  <% } else { %>
+                    <button disabled
+                      class="w-full bg-gray-100 text-gray-400 px-4 py-2 rounded-lg cursor-not-allowed flex items-center justify-center gap-2 font-medium text-sm border border-gray-200">
+                      <i class="ph-bold ph-prohibit"></i> Out of Stock
+                    </button>
+                    <% } %>
+
+                      <% if (locals.isAdmin) { %>
+                        <a href="/edit-product/<%= product.id %>"
+                          class="bg-amber-100 text-amber-700 px-3 py-2 rounded-lg hover:bg-amber-200 transition flex items-center justify-center tooltip"
+                          title="Edit Product">
+                          <i class="ph-fill ph-pencil-simple text-lg"></i>
+                        </a>
+                        <button onclick="confirmDelete('<%= product.id %>')"
+                          class="bg-red-100 text-red-700 px-3 py-2 rounded-lg hover:bg-red-200 transition flex items-center justify-center tooltip"
+                          title="Delete Product">
+                          <i class="ph-fill ph-trash text-lg"></i>
+                        </button>
+                        <% } %>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+      </div>
+      <% } %>
+
+        <style>
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out forwards;
+          }
+        </style>
+
+        <% if (locals.isAdmin) { %>
+          <script>
+            function confirmDelete(id) {
+              Swal.fire({
+                title: 'Delete this product?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Yes, delete it!'
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  fetch(`/delete-product/${id}`, { method: 'DELETE' })
+                    .then(res => res.json())
+                    .then(data => {
+                      if (data.success) {
+                        Swal.fire({
+                          title: 'Deleted!',
+                          text: 'Product has been deleted.',
+                          icon: 'success',
+                          timer: 1500,
+                          showConfirmButton: false
+                        }).then(() => {
+                          location.reload();
+                        });
+                      } else {
+                        window.showToast('error', data.message || 'Error deleting product');
+                      }
+                    })
+                    .catch(() => window.showToast('error', 'Server error'));
+                }
+              });
+            }
+          </script>
+          <% } %>
+
+            <%- include('partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('../partials/admin-header', { activePage: 'users' , pageTitle: 'Registered Users' }) %>
+
+    <div class="animate-fade-in-up">
+
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <p class="text-gray-500 text-sm">View all registered customers and administrators.</p>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-500">
+                    <thead class="text-xs text-admin-600 uppercase bg-admin-50/50 border-b border-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 rounded-tl-3xl">User ID</th>
+                            <th scope="col" class="px-6 py-4">Username</th>
+                            <th scope="col" class="px-6 py-4">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (users && users.length> 0) { %>
+                            <% users.forEach(registeredUser=> { %>
+                                <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition">
+
+                                    <td class="px-6 py-4 text-xs font-mono text-gray-400">
+                                        <%= registeredUser.id %>
+                                    </td>
+
+                                    <td class="px-6 py-4 font-bold text-gray-900 border-l border-transparent">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full <%= registeredUser.role === 'admin' ? 'bg-admin-500' : 'bg-brand-500' %> flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                                                <%= registeredUser.username.charAt(0).toUpperCase() %>
+                                            </div>
+                                            <%= registeredUser.username %>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-2.5 py-1 rounded-lg text-xs font-bold <%= registeredUser.role === 'admin' ? 'bg-admin-100 text-admin-700 border border-admin-200' : 'bg-gray-100 text-gray-600' %>">
+                                            <%= registeredUser.role.toUpperCase() %>
+                                        </span>
+                                    </td>
+
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="3" class="px-6 py-12 text-center text-gray-400">
+                                                <div
+                                                    class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-3">
+                                                    <i class="ph-fill ph-users text-2xl"></i>
+                                                </div>
+                                                <p class="font-medium text-gray-500">No users found.</p>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/admin-footer') %>

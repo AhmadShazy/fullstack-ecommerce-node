@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+
+  <div
+    class="max-w-md mx-auto mt-20 bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in-up border border-gray-100">
+    <div class="bg-brand-600 px-6 py-6 text-center">
+      <i class="ph-fill ph-sign-in text-4xl text-white mb-2"></i>
+      <h2 class="text-2xl font-bold text-white">Welcome Back</h2>
+      <p class="text-brand-100 text-sm mt-1">Please login to your account</p>
+    </div>
+
+    <div class="px-8 py-8">
+      <% if (locals.error) { %>
+        <div class="bg-red-50 text-red-600 px-4 py-3 rounded-lg mb-6 text-sm flex items-center gap-2">
+          <i class="ph-fill ph-warning-circle text-lg"></i>
+          <%= error %>
+        </div>
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            window.showToast('error', '<%= error %>');
+          });
+        </script>
+        <% } %>
+
+          <% if (locals.success) { %>
+            <div class="bg-green-50 text-green-600 px-4 py-3 rounded-lg mb-6 text-sm flex items-center gap-2">
+              <i class="ph-fill ph-check-circle text-lg"></i>
+              <%= success %>
+            </div>
+            <script>
+              document.addEventListener('DOMContentLoaded', () => {
+                window.showToast('success', '<%= success %>');
+              });
+            </script>
+            <% } %>
+
+              <form action="/login" method="POST" class="space-y-6">
+                <div>
+                  <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                  <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <i class="ph ph-user text-gray-400"></i>
+                    </div>
+                    <input type="text" id="username" name="username" required
+                      class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 text-sm transition-colors"
+                      placeholder="admin">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                  <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <i class="ph ph-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" id="password" name="password" required
+                      class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 text-sm transition-colors"
+                      placeholder="••••••••">
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all active:scale-95">
+                  Sign In <i class="ph ph-arrow-right font-bold"></i>
+                </button>
+              </form>
+
+              <div class="mt-6 text-center text-sm">
+                <p class="text-gray-600">Don't have an account? <a href="/register"
+                    class="text-brand-600 hover:text-brand-500 font-semibold">Sign up here</a></p>
+              </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+  </style>
+
+  <%- include('partials/footer') %>

@@ -1,0 +1,143 @@
+<%- include('../partials/admin-header', { activePage: 'products' , pageTitle: 'Inventory Management' }) %>
+
+    <div class="animate-fade-in-up">
+
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <p class="text-gray-500 text-sm">Manage, edit, and delete all products in the store.</p>
+            <a href="/add-product"
+                class="bg-admin-600 text-white px-5 py-2.5 rounded-xl hover:bg-admin-700 transition font-medium shadow-sm flex items-center gap-2">
+                <i class="ph-bold ph-plus"></i> Add Product
+            </a>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-500">
+                    <thead class="text-xs text-admin-600 uppercase bg-admin-50/50 border-b border-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 rounded-tl-3xl">Product</th>
+                            <th scope="col" class="px-6 py-4">Category</th>
+                            <th scope="col" class="px-6 py-4">Stock</th>
+                            <th scope="col" class="px-6 py-4">Price</th>
+                            <th scope="col" class="px-6 py-4 text-right rounded-tr-3xl">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (products && products.length> 0) { %>
+                            <% products.forEach(product=> { %>
+                                <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition"
+                                    id="row-<%= product.id %>">
+
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                        <div class="flex items-center gap-4">
+                                            <div
+                                                class="w-12 h-12 rounded-xl border border-gray-100 overflow-hidden shrink-0 bg-white">
+                                                <% if (product.primaryImage) { %>
+                                                    <img src="/images/<%= product.primaryImage %>" alt=""
+                                                        class="w-full h-full object-cover">
+                                                    <% } else { %>
+                                                        <div
+                                                            class="w-full h-full bg-gray-50 flex items-center justify-center text-gray-300">
+                                                            <i class="ph-fill ph-image"></i>
+                                                        </div>
+                                                        <% } %>
+                                            </div>
+                                            <div class="truncate max-w-[200px] font-semibold text-gray-800">
+                                                <%= product.title %>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-lg">
+                                            <%= product.category %>
+                                        </span>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <% if (product.stock> 10) { %>
+                                            <span
+                                                class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-100">
+                                                <%= product.stock %> in Stock
+                                            </span>
+                                            <% } else if (product.stock> 0) { %>
+                                                <span
+                                                    class="text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg text-xs font-bold border border-amber-100">Low:
+                                                    <%= product.stock %> Left</span>
+                                                <% } else { %>
+                                                    <span
+                                                        class="text-red-600 bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold border border-red-100">Out
+                                                        of Stock</span>
+                                                    <% } %>
+                                    </td>
+
+                                    <td class="px-6 py-4 font-bold text-gray-900">
+                                        $<%= parseFloat(product.price).toFixed(2) %>
+                                    </td>
+
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <a href="/edit-product/<%= product.id %>"
+                                                class="text-admin-600 bg-admin-50 hover:bg-admin-100 px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5">
+                                                <i class="ph-bold ph-pencil-simple"></i> Edit
+                                            </a>
+                                            <button onclick="confirmDelete('<%= product.id %>')"
+                                                class="text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5">
+                                                <i class="ph-bold ph-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="4" class="px-6 py-12 text-center text-gray-400">
+                                                <div
+                                                    class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-3">
+                                                    <i class="ph-fill ph-package text-2xl"></i>
+                                                </div>
+                                                <p class="font-medium text-gray-500">No products found in the inventory.
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function confirmDelete(productId) {
+            Swal.fire({
+                title: 'Delete Product?',
+                text: "This will permanently remove the product and its images.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/delete-product/${productId}`, { method: 'DELETE' })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                const row = document.getElementById(`row-${productId}`);
+                                row.style.transition = 'all 0.3s ease';
+                                row.style.opacity = '0';
+                                row.style.transform = 'translateX(-20px)';
+                                setTimeout(() => row.remove(), 300);
+                                window.showToast('success', 'Product deleted successfully');
+                            } else {
+                                window.showToast('error', data.message);
+                            }
+                        })
+                        .catch(() => window.showToast('error', 'Server error.'));
+                }
+            });
+        }
+    </script>
+
+    <%- include('../partials/admin-footer') %>

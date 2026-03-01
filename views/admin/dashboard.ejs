@@ -1,0 +1,118 @@
+<%- include('../partials/admin-header', { activePage: 'dashboard' , pageTitle: 'Dashboard Overview' }) %>
+
+    <div class="animate-fade-in-up">
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+            <!-- Total Products Stat -->
+            <a href="/admin/products"
+                class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md hover:border-admin-500 transition group">
+                <div
+                    class="w-14 h-14 bg-admin-50 text-admin-600 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                    <i class="ph-fill ph-package"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-400 group-hover:text-admin-600 transition">Total Products
+                    </p>
+                    <h3 class="text-2xl font-bold text-gray-800">
+                        <%= totalProducts %>
+                    </h3>
+                </div>
+            </a>
+
+            <!-- Total Users Stat -->
+            <a href="/admin/users"
+                class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md hover:border-indigo-500 transition group">
+                <div
+                    class="w-14 h-14 bg-indigo-50 text-indigo-500 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                    <i class="ph-fill ph-users"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-400 group-hover:text-indigo-500 transition">Registered Users
+                    </p>
+                    <h3 class="text-2xl font-bold text-gray-800">
+                        <%= totalUsers %>
+                    </h3>
+                </div>
+            </a>
+
+            <!-- Placeholder Stats -->
+            <div
+                class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition opacity-60">
+                <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-2xl">
+                    <i class="ph-fill ph-shopping-cart"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-400">Active Carts</p>
+                    <h3 class="text-xl font-bold text-gray-800">Soon</h3>
+                </div>
+            </div>
+
+            <div
+                class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition opacity-60">
+                <div
+                    class="w-14 h-14 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center text-2xl">
+                    <i class="ph-fill ph-currency-dollar"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-400">Total Revenue</p>
+                    <h3 class="text-xl font-bold text-gray-800">Soon</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2"><i
+                    class="ph-fill ph-lightning text-amber-500"></i> Quick Actions</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="/add-product"
+                    class="flex items-center gap-4 p-5 rounded-2xl border border-gray-200 hover:border-admin-500 hover:bg-admin-50 transition group">
+                    <div
+                        class="w-12 h-12 bg-admin-100 text-admin-600 rounded-xl flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="ph-bold ph-plus"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 group-hover:text-admin-800">Add New Product</h4>
+                        <p class="text-sm text-gray-500">Create a new listing in the store.</p>
+                    </div>
+                </a>
+
+                <a href="/admin/products"
+                    class="flex items-center gap-4 p-5 rounded-2xl border border-gray-200 hover:border-admin-500 hover:bg-admin-50 transition group">
+                    <div
+                        class="w-12 h-12 bg-admin-100 text-admin-600 rounded-xl flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <i class="ph-bold ph-list-dashes"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 group-hover:text-admin-800">Manage Inventory</h4>
+                        <p class="text-sm text-gray-500">View, edit, or delete existing products.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+    </style>
+
+    <%- include('../partials/admin-footer') %>

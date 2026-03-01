@@ -1,0 +1,189 @@
+<%- include('partials/header') %>
+
+  <div class="max-w-7xl mx-auto mt-4 px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav
+      class="flex py-4 mb-4 text-sm font-medium text-gray-500 whitespace-nowrap overflow-x-auto hide-scroll animate-fade-in-up">
+      <a href="/" class="hover:text-brand-600 transition flex items-center gap-1"><i class="ph ph-house text-lg"></i>
+        Home</a>
+      <span class="mx-2 text-gray-300">/</span>
+      <span class="text-gray-400">
+        <%= product.category %>
+      </span>
+      <span class="mx-2 text-gray-300">/</span>
+      <span class="text-gray-900 truncate">
+        <%= product.title %>
+      </span>
+    </nav>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden animate-fade-in-up"
+      style="animation-delay: 0.1s;">
+      <div class="lg:flex">
+
+        <!-- Product Images Section -->
+        <div class="lg:w-1/2 p-8 lg:border-r border-gray-100 bg-gray-50/30">
+          <!-- Main Image -->
+          <div
+            class="aspect-square bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-4 relative group">
+            <% if (product.primaryImage) { %>
+              <img id="main-product-image" src="/images/<%= product.primaryImage %>" alt="<%= product.title %>"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
+              <% } else { %>
+                <div class="w-full h-full flex items-center justify-center text-gray-300"><i
+                    class="ph ph-image text-6xl"></i></div>
+                <% } %>
+          </div>
+
+          <!-- Thumbnail Gallery -->
+          <% if (product.secondaryImages && product.secondaryImages.length> 0) { %>
+            <div class="grid grid-cols-5 gap-3">
+              <button onclick="changeMainImage('/images/<%= product.primaryImage %>')"
+                class="aspect-square bg-white rounded-xl border-2 border-brand-500 overflow-hidden thumbnail-btn hover:opacity-80 transition cursor-pointer">
+                <img src="/images/<%= product.primaryImage %>" class="w-full h-full object-cover">
+              </button>
+
+              <% product.secondaryImages.forEach((img, idx)=> { %>
+                <button onclick="changeMainImage('/images/<%= img %>', this)"
+                  class="aspect-square bg-white rounded-xl border-2 border-transparent hover:border-brand-300 overflow-hidden thumbnail-btn transition cursor-pointer">
+                  <img src="/images/<%= img %>" class="w-full h-full object-cover">
+                </button>
+                <% }) %>
+            </div>
+            <% } %>
+        </div>
+
+        <!-- Product Details Section -->
+        <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center relative">
+          <span
+            class="bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full w-max mb-4">
+            <%= product.category %>
+          </span>
+
+          <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-4">
+            <%= product.title %>
+          </h1>
+          <p class="text-3xl font-bold text-brand-600 mb-6">$<%= parseFloat(product.price).toFixed(2) %>
+          </p>
+
+          <div class="prose prose-sm sm:prose-base text-gray-500 mb-8 border-t border-b border-gray-100 py-6">
+            <% if (product.description) { %>
+              <p>
+                <%= product.description %>
+              </p>
+              <% } else { %>
+                <p class="italic text-gray-400">No detailed description provided.</p>
+                <% } %>
+          </div>
+
+          <div class="mt-auto">
+            <% if (product.stock> 0) { %>
+              <form action="/add-to-cart" method="POST" class="flex flex-col sm:flex-row gap-4">
+                <input type="hidden" name="productId" value="<%= product.id %>">
+
+                <div
+                  class="flex items-center bg-gray-50 border border-gray-200 rounded-xl overflow-hidden shadow-sm h-14 sm:w-32 shrink-0">
+                  <button type="button" onclick="updateQty(-1)"
+                    class="w-10 h-full flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:text-gray-900 transition"><i
+                      class="ph-bold ph-minus"></i></button>
+                  <input type="number" id="qty-input" name="quantity" value="1" min="1" max="<%= product.stock %>"
+                    class="w-full h-full text-center bg-transparent border-none focus:ring-0 font-bold text-lg text-gray-900 p-0 m-0">
+                  <button type="button" onclick="updateQty(1, <%= product.stock %>)"
+                    class="w-10 h-full flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:text-gray-900 transition"><i
+                      class="ph-bold ph-plus"></i></button>
+                </div>
+
+                <button type="submit"
+                  class="flex-1 bg-brand-600 text-white rounded-xl h-14 font-bold text-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 shadow-lg shadow-brand-500/30 active:scale-95 group">
+                  <i class="ph-bold ph-shopping-cart text-xl group-hover:-rotate-12 transition-transform"></i> Add to
+                  Cart
+                </button>
+              </form>
+              <p class="text-sm text-gray-500 mt-3 flex items-center gap-1.5"><i
+                  class="ph-fill ph-check-circle text-emerald-500"></i>
+                <%= product.stock %> available in stock
+              </p>
+              <% } else { %>
+                <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex items-center gap-4 text-red-700">
+                  <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-prohibit text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold">Currently Out of Stock</h4>
+                    <p class="text-sm text-red-600/80">We're working hard to get this item back in our inventory.</p>
+                  </div>
+                </div>
+                <% } %>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .hide-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
+  <script>
+    function changeMainImage(src, btnEl = null) {
+      const mainImg = document.getElementById('main-product-image');
+      if (!mainImg) return;
+
+      // Simple fade transition
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 200);
+
+      // Active state styling for thumbnails
+      if (btnEl) {
+        document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+          btn.classList.remove('border-brand-500');
+          btn.classList.add('border-transparent');
+        });
+        btnEl.classList.remove('border-transparent');
+        btnEl.classList.add('border-brand-500');
+      }
+    }
+
+    function updateQty(change, maxStock = null) {
+      const input = document.getElementById('qty-input');
+      let currentVal = parseInt(input.value) || 1;
+      let newVal = currentVal + change;
+
+      if (newVal >= 1) {
+        if (maxStock !== null && newVal > maxStock) {
+          window.showToast('warning', `Only ${maxStock} items available in stock.`);
+          return;
+        }
+        input.value = newVal;
+      }
+    }
+  </script>
+
+  <%- include('partials/footer') %>

@@ -1,0 +1,195 @@
+<%- include('../partials/admin-header', { activePage: 'products' , pageTitle: 'Edit Product Details' }) %>
+
+  <div class="max-w-4xl mx-auto mt-8 mb-16 animate-fade-in-up">
+
+    <div class="flex items-center gap-3 mb-6">
+      <a href="/admin/products" class="text-gray-400 hover:text-brand-600 transition"><i
+          class="ph-bold ph-arrow-left text-2xl"></i></a>
+      <h1 class="text-3xl font-bold text-gray-900">Edit Product: <%= product.title %>
+      </h1>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 sm:p-10">
+      <form action="/edit-product/<%= product.id %>" method="POST" enctype="multipart/form-data" class="space-y-8">
+
+        <!-- Basic Data -->
+        <div class="space-y-6">
+          <h3 class="text-lg font-semibold border-b border-gray-100 pb-2 flex items-center gap-2"><i
+              class="ph-fill ph-pencil-simple text-brand-500"></i> Edit Details</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+              <input type="text" name="title" value="<%= product.title %>" required
+                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none bg-gray-50 focus:bg-white transition">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+              <div class="relative">
+                <span
+                  class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-500 font-medium pointer-events-none">$</span>
+                <input type="number" name="price" value="<%= product.price %>" step="0.01" required
+                  class="w-full pl-8 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none bg-gray-50 focus:bg-white transition">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Category -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+              <select name="category" required
+                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none bg-gray-50 focus:bg-white cursor-pointer transition">
+                <option value="Electronics" <%=product.category==='Electronics' ? 'selected' : '' %>>Electronics
+                </option>
+                <option value="Fashion" <%=product.category==='Fashion' ? 'selected' : '' %>>Fashion</option>
+                <option value="Home & Garden" <%=product.category==='Home & Garden' ? 'selected' : '' %>>Home & Garden
+                </option>
+                <option value="Sports" <%=product.category==='Sports' ? 'selected' : '' %>>Sports</option>
+                <option value="Other" <%=product.category==='Other' ? 'selected' : '' %>>Other</option>
+              </select>
+            </div>
+
+            <!-- Stock -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
+              <div class="relative">
+                <span
+                  class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-500 font-medium pointer-events-none"><i
+                    class="ph-bold ph-hash"></i></span>
+                <input type="number" name="stock" step="1" min="0"
+                  value="<%= product.stock !== undefined ? product.stock : 10 %>" required
+                  class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none bg-gray-50 focus:bg-white transition"
+                  placeholder="20">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <textarea name="description" rows="4" required
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none bg-gray-50 focus:bg-white resize-none transition"><%= product.description %></textarea>
+          </div>
+        </div>
+
+        <!-- Current Assets -->
+        <div class="space-y-6 pt-6">
+          <h3 class="text-lg font-semibold border-b border-gray-100 pb-2 flex items-center gap-2"><i
+              class="ph-fill ph-camera text-brand-500"></i> Current Images</h3>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Primary Image -->
+            <div class="relative group aspect-square rounded-xl overflow-hidden border border-brand-200 shadow-sm">
+              <% if (product.primaryImage) { %>
+                <img src="/images/<%= product.primaryImage %>" class="w-full h-full object-cover">
+                <% } else { %>
+                  <div class="w-full h-full flex items-center justify-center bg-gray-100 text-xs text-gray-400">No Image
+                  </div>
+                  <% } %>
+                    <div
+                      class="absolute bottom-0 w-full bg-brand-600/90 text-white text-[10px] uppercase font-bold text-center py-1">
+                      Primary</div>
+            </div>
+
+            <!-- Secondary Images -->
+            <% if(product.secondaryImages && product.secondaryImages.length> 0) { %>
+              <% product.secondaryImages.forEach(img=> { %>
+                <div class="relative group aspect-square rounded-xl overflow-hidden border border-gray-200 shadow-sm"
+                  id="img-<%= img %>">
+                  <img src="/images/<%= img %>" class="w-full h-full object-cover">
+                  <button type="button" onclick="deleteImage('<%= product.id %>', '<%= img %>', 'secondary')"
+                    class="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 shadow-md">
+                    <i class="ph-bold ph-trash"></i>
+                  </button>
+                </div>
+                <% }) %>
+                  <% } %>
+          </div>
+        </div>
+
+        <!-- Add New Images -->
+        <div class="space-y-6 pt-6 border-t border-gray-100">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Update Primary Image (Optional)</label>
+              <input type="file" name="primaryImage" accept="image/*"
+                class="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-gray-200 rounded-xl cursor-pointer">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Add Secondary Images (Max 5)</label>
+              <input type="file" name="secondaryImages" accept="image/*" multiple
+                class="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 border border-gray-200 rounded-xl cursor-pointer">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex gap-4 border-t border-gray-100">
+          <a href="/admin/products"
+            class="px-6 py-3 border border-gray-300 rounded-xl text-gray-700 font-medium hover:bg-gray-50 transition active:scale-95 text-center sm:w-auto w-full">Cancel</a>
+          <button type="submit"
+            class="flex-1 bg-brand-600 text-white rounded-xl py-3 font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 active:scale-95 flex items-center justify-center gap-2">
+            <i class="ph-bold ph-floppy-disk"></i> Save Modifications
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+  </style>
+
+  <script>
+    function deleteImage(productId, imageName, imageType) {
+      Swal.fire({
+        title: 'Delete this image?',
+        text: "You cannot undo this action.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          fetch('/delete-image', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, imageName, imageType })
+          })
+            .then(res => res.json())
+            .then(data => {
+              if (data.success) {
+                const el = document.getElementById(`img-${imageName}`);
+                if (el) {
+                  el.style.opacity = '0';
+                  el.style.transform = 'scale(0.9)';
+                  el.style.transition = 'all 0.3s ease';
+                  setTimeout(() => el.remove(), 300);
+                }
+                window.showToast('success', 'Image successfully deleted');
+              } else {
+                window.showToast('error', data.message);
+              }
+            })
+            .catch(() => window.showToast('error', 'Server error during deletion.'));
+        }
+      });
+    }
+  </script>
+
+  <%- include('../partials/admin-footer') %>

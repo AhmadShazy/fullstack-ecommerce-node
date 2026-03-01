@@ -1,0 +1,28 @@
+[
+  {
+    "id": "e98912b1-259d-426d-a6d6-6ceaf6a128ca",
+    "title": "Samsung S26 Ultra",
+    "price": 1300,
+    "description": "The Samsung Galaxy S26 Ultra combines sleek design with powerful hardware and intelligent software features. Its AMOLED display offers vivid colors and smooth scrolling, while the AI-enhanced camera captures sharp photos in all lighting conditions. Built for multitasking, gaming, and productivity, it is ideal for users who want cutting-edge Android performance.",
+    "category": "Electronics",
+    "primaryImage": "1772392219325-OIP.jpeg",
+    "secondaryImages": [
+      "1772392219327-S26-Ultra-3.jpeg",
+      "1772392219327-S26-Ultra-2.jpeg"
+    ],
+    "stock": 20
+  },
+  {
+    "id": "ea5c1fd1-cdc9-456c-84f6-70701a326f3a",
+    "title": "Iphone 15 pro Max",
+    "price": 1199,
+    "description": "The iPhone 15 Pro Max delivers exceptional speed and efficiency with its advanced chipset and optimized iOS performance. Featuring a stunning high-resolution display, pro-level triple camera system, and long-lasting battery life, it is designed for users who demand power, style, and reliability. Perfect for content creators, professionals, and tech enthusiasts who want uncompromised performance.",
+    "category": "Electronics",
+    "primaryImage": "1772392395249-15-pro.jpeg",
+    "secondaryImages": [
+      "1772392395249-15-pro-3.jpeg",
+      "1772392395250-15-pro-2.jpeg"
+    ],
+    "stock": 20
+  }
+]
